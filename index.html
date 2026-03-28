@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>INTERNSHIP CRACKER — AI in Business Edition</title>
+
+<!-- Open Graph / Social Sharing -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Internship Cracker — The Ultimate AI Career Challenge!">
+<meta property="og:description" content="Pass the Test. Secure the Job! Test your AI in Business skills in this high-stakes interview simulation game.">
+<meta property="og:image" content="https://internship-cracker-deploy.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://internship-cracker-deploy.vercel.app">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Internship Cracker — The Ultimate AI Career Challenge!">
+<meta name="twitter:description" content="Pass the Test. Secure the Job! Test your AI in Business skills in this high-stakes interview simulation game.">
+<meta name="twitter:image" content="https://internship-cracker-deploy.vercel.app/og-image.jpg">
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#07060e;--bg2:#0d0b1a;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);
+  --blue:#00d4ff;--gold:#ffd700;--cyan:#00f0ff;--magenta:#ff00aa;--purple:#a855f7;
+  --green:#00ff88;--red:#ff3344;--text:#eeeef6;--dim:#7a7a9e;
+  --grad1:#7c3aed;--grad2:#ec4899;--grad3:#06b6d4;
+  --glass:rgba(255,255,255,.05);--glass-border:rgba(255,255,255,.1);
+  --font-h:'Bebas Neue',sans-serif;--font-b:'Rajdhani',sans-serif;
+}
+html,body{width:100%;height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font-b)}
+body{display:flex;align-items:center;justify-content:center}
+
+/* ─── ANIMATED GRADIENT MESH BG ─── */
+body::before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%,rgba(124,58,237,.18) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 70%,rgba(236,72,153,.15) 0%,transparent 60%),
+    radial-gradient(ellipse 70% 50% at 60% 20%,rgba(6,182,212,.12) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 70% at 30% 80%,rgba(168,85,247,.1) 0%,transparent 60%);
+  animation:meshDrift 12s ease-in-out infinite alternate}
+@keyframes meshDrift{
+  0%{filter:hue-rotate(0deg) blur(0px)}
+  50%{filter:hue-rotate(15deg) blur(0px)}
+  100%{filter:hue-rotate(-10deg) blur(0px)}
+}
+
+/* ─── PARTICLE CANVAS ─── */
+#particles{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+/* ─── GRID BG ─── */
+.grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    linear-gradient(rgba(168,85,247,.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(168,85,247,.03) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+
+/* ─── SCANLINES (subtle) ─── */
+.scanlines{position:fixed;inset:0;z-index:1;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,.04) 3px,rgba(0,0,0,.04) 6px);
+}
+
+/* ─── LETTERBOX ─── */
+.letterbox{position:fixed;left:0;right:0;height:12vh;background:linear-gradient(90deg,#07060e,#0d0b1a);z-index:1000;transition:transform 1.4s cubic-bezier(.77,0,.18,1)}
+.letterbox-top{top:0}.letterbox-bot{bottom:0}
+.letterbox.hide-top{transform:translateY(-100%)}.letterbox.hide-bot{transform:translateY(100%)}
+
+/* ─── BOOT SPLASH ─── */
+#boot-splash{position:fixed;inset:0;z-index:999;background:#07060e;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;overflow:hidden;transition:opacity .6s ease}
+#boot-splash.done{opacity:0;pointer-events:none}
+#boot-splash::before{content:'';position:absolute;inset:0;
+  background:repeating-linear-gradient(0deg,transparent,transparent 2px,rgba(168,85,247,.03) 2px,rgba(168,85,247,.03) 4px);
+  pointer-events:none;animation:scanDrift 8s linear infinite}
+@keyframes scanDrift{0%{transform:translateY(0)}100%{transform:translateY(100px)}}
+#boot-splash::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(transparent 50%,rgba(0,0,0,.04) 50%);background-size:100% 4px;pointer-events:none}
+.boot-vignette{position:absolute;inset:0;
+  background:radial-gradient(ellipse at center,transparent 40%,rgba(7,6,14,.85) 100%);pointer-events:none}
+.boot-grid{position:absolute;inset:0;
+  background-image:linear-gradient(rgba(168,85,247,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(168,85,247,.06) 1px,transparent 1px);
+  background-size:60px 60px;animation:gridPulse 4s ease-in-out infinite;pointer-events:none}
+@keyframes gridPulse{0%,100%{opacity:.3}50%{opacity:.8}}
+.boot-hex{position:absolute;font-family:'Rajdhani',monospace;font-size:11px;color:rgba(168,85,247,.12);
+  white-space:pre;line-height:1.6;pointer-events:none;animation:hexScroll 20s linear infinite}
+@keyframes hexScroll{0%{transform:translateY(0)}100%{transform:translateY(-50%)}}
+.boot-center{position:relative;z-index:2;text-align:center}
+.boot-icon{font-size:3.5rem;margin-bottom:18px;opacity:0;animation:bootPop .5s .3s cubic-bezier(.34,1.56,.64,1) forwards;
+  filter:drop-shadow(0 0 20px rgba(168,85,247,.6)) drop-shadow(0 0 40px rgba(0,212,255,.3))}
+@keyframes bootPop{to{opacity:1;transform:scale(1)}}
+.boot-icon{transform:scale(.3)}
+.boot-text{font-family:var(--font-h);font-size:clamp(1.4rem,4vw,2.4rem);letter-spacing:8px;
+  color:rgba(255,255,255,.9);margin-bottom:8px;opacity:0;animation:bootSlide .6s .6s ease forwards}
+.boot-sub{font-family:'Rajdhani',monospace;font-size:.85rem;letter-spacing:3px;
+  color:rgba(168,85,247,.7);margin-bottom:32px;opacity:0;animation:bootSlide .5s .9s ease forwards}
+@keyframes bootSlide{to{opacity:1;transform:translateY(0)}}
+.boot-text,.boot-sub{transform:translateY(15px)}
+.boot-bar-wrap{width:clamp(200px,50vw,360px);height:3px;background:rgba(255,255,255,.06);
+  border-radius:4px;overflow:hidden;margin-bottom:20px;opacity:0;animation:bootSlide .4s 1.1s ease forwards;
+  box-shadow:0 0 15px rgba(168,85,247,.2)}
+.boot-bar-wrap{transform:translateY(10px)}
+.boot-bar{height:100%;width:0;border-radius:4px;
+  background:linear-gradient(90deg,#a855f7,#ec4899,#00d4ff);
+  box-shadow:0 0 12px rgba(168,85,247,.6),0 0 30px rgba(0,212,255,.3);
+  transition:width .15s linear}
+.boot-log{font-family:'Rajdhani',monospace;font-size:.75rem;letter-spacing:1px;color:rgba(0,212,255,.5);
+  height:1.2em;overflow:hidden;opacity:0;animation:bootSlide .4s 1.3s ease forwards}
+.boot-log{transform:translateY(8px)}
+.boot-glitch{animation:glitchFlicker .15s steps(2) 3}
+@keyframes glitchFlicker{0%{opacity:1;transform:translate(0)}25%{opacity:.8;transform:translate(-3px,1px)}
+  50%{opacity:1;transform:translate(2px,-1px)}75%{opacity:.7;transform:translate(-1px,2px)}100%{opacity:1;transform:translate(0)}}
+.boot-flash{position:absolute;inset:0;background:rgba(168,85,247,.08);opacity:0;pointer-events:none;
+  animation:bootFlash .3s ease forwards}
+@keyframes bootFlash{0%{opacity:1}100%{opacity:0}}
+
+/* ─── SCREENS ─── */
+.screen{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  overflow-y:auto;-webkit-overflow-scrolling:touch;
+  opacity:0;pointer-events:none;transition:opacity .7s cubic-bezier(.4,0,.2,1),transform .7s cubic-bezier(.4,0,.2,1);transform:scale(.95) translateY(10px)}
+.screen.active{opacity:1;pointer-events:auto;transform:scale(1) translateY(0)}
+
+/* ─── INTRO SCREEN ─── */
+.intro-logo-wrap{position:relative;margin-bottom:16px}
+.intro-logo{width:clamp(220px,35vw,380px);height:auto;
+  filter:drop-shadow(0 0 40px rgba(168,85,247,.5)) drop-shadow(0 0 80px rgba(236,72,153,.3));
+  animation:logoEntry 1.2s cubic-bezier(.22,1,.36,1) forwards,logoPulse 3s 1.5s ease-in-out infinite;
+  -webkit-mask-image:radial-gradient(ellipse 58% 56% at center,black 50%,transparent 78%);
+  mask-image:radial-gradient(ellipse 58% 56% at center,black 50%,transparent 78%)}
+.intro-logo-wrap::before{content:'';position:absolute;inset:-30%;
+  background:radial-gradient(circle,rgba(168,85,247,.2) 0%,rgba(236,72,153,.05) 40%,transparent 70%);
+  animation:energyBurst 1.2s ease-out forwards;pointer-events:none;z-index:-1}
+@keyframes logoEntry{
+  0%{opacity:0;transform:scale(.3) rotateY(90deg)}
+  60%{opacity:1;transform:scale(1.08) rotateY(-8deg)}
+  80%{transform:scale(.97) rotateY(3deg)}
+  100%{opacity:1;transform:scale(1) rotateY(0deg)}
+}
+@keyframes logoPulse{
+  0%,100%{filter:drop-shadow(0 0 30px rgba(168,85,247,.4)) drop-shadow(0 0 60px rgba(236,72,153,.2));transform:scale(1)}
+  50%{filter:drop-shadow(0 0 50px rgba(168,85,247,.6)) drop-shadow(0 0 90px rgba(236,72,153,.35));transform:scale(1.03)}
+}
+@keyframes energyBurst{
+  0%{opacity:0;transform:scale(.2)}
+  50%{opacity:1}
+  100%{opacity:0;transform:scale(2.5)}
+}
+
+/* rings behind logo */
+.intro-logo-wrap::after{content:'';position:absolute;inset:-20%;
+  border:2px solid rgba(168,85,247,.15);border-radius:50%;
+  animation:ringExpand 3s 1s ease-out infinite;pointer-events:none;z-index:-1}
+@keyframes ringExpand{
+  0%{opacity:.6;transform:scale(.6)}
+  100%{opacity:0;transform:scale(1.8)}
+}
+
+.intro-title-wrap{perspective:900px;margin-bottom:8px}
+.intro-title{font-family:var(--font-h);font-size:clamp(3rem,8vw,7rem);letter-spacing:6px;
+  text-transform:uppercase;color:#fff;
+  background:linear-gradient(135deg,#fff 0%,#c084fc 40%,#00d4ff 70%,#ec4899 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 30px rgba(168,85,247,.5)) drop-shadow(0 0 60px rgba(0,212,255,.3));
+  animation:titleOrbit 6s ease-in-out infinite}
+@keyframes titleOrbit{
+  0%{transform:rotateY(-12deg) rotateX(4deg)}
+  50%{transform:rotateY(12deg) rotateX(-4deg)}
+  100%{transform:rotateY(-12deg) rotateX(4deg)}
+}
+.intro-sub{font-family:var(--font-h);font-size:clamp(1.2rem,3vw,2rem);font-weight:700;
+  letter-spacing:6px;
+  background:linear-gradient(90deg,#a855f7,#ffd700,#00d4ff);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  filter:drop-shadow(0 0 12px rgba(168,85,247,.5)) drop-shadow(0 0 24px rgba(255,215,0,.4)) drop-shadow(0 0 36px rgba(0,212,255,.3));
+  margin-bottom:48px;opacity:0;animation:fadeUp .8s .8s forwards}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(-20px) rotate(0deg)}
+  100%{opacity:0;transform:translateY(100vh) rotate(720deg)}}
+.intro-sub{transform:translateY(12px)}
+.intro-chapter{font-family:var(--font-h);font-size:clamp(.9rem,2.5vw,1.3rem);letter-spacing:4px;
+  color:rgba(255,255,255,.6);margin-bottom:32px;opacity:0;animation:fadeUp .7s 1s forwards;transform:translateY(10px)}
+
+/* CTA */
+.cta{position:relative;font-family:var(--font-h);font-size:1.5rem;letter-spacing:4px;padding:20px 56px;
+  background:linear-gradient(135deg,rgba(124,58,237,.15),rgba(0,0,0,.3),rgba(6,182,212,.15));
+  color:#fff;border:none;border-radius:16px;cursor:pointer;
+  text-transform:uppercase;overflow:hidden;transition:all .4s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 0 20px rgba(168,85,247,.35),0 0 60px rgba(168,85,247,.15),0 0 100px rgba(0,212,255,.1),
+    inset 0 1px 0 rgba(255,255,255,.15),inset 0 -1px 0 rgba(168,85,247,.2);
+  text-shadow:0 0 12px rgba(168,85,247,.6),0 0 24px rgba(0,212,255,.3);
+  opacity:0;animation:fadeUp 1s 1.4s forwards,ctaPulse 3s 2.4s ease-in-out infinite}
+.cta::after{content:'';position:absolute;inset:-2px;border-radius:18px;padding:2px;
+  background:linear-gradient(135deg,#a855f7,#ec4899,#00d4ff,#a855f7);background-size:300% 300%;
+  animation:borderGlow 4s linear infinite;-webkit-mask:linear-gradient(#fff 0 0) content-box,linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.7;transition:opacity .4s}
+.cta:hover{transform:translateY(-4px) scale(1.03);
+  box-shadow:0 0 30px rgba(168,85,247,.5),0 0 80px rgba(168,85,247,.25),0 0 120px rgba(0,212,255,.15),
+    0 20px 60px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.2);
+  text-shadow:0 0 16px rgba(168,85,247,.8),0 0 32px rgba(0,212,255,.5);
+  background:linear-gradient(135deg,rgba(124,58,237,.3),rgba(0,0,0,.2),rgba(6,182,212,.3))}
+.cta:hover::after{opacity:1}
+.cta::before{content:'';position:absolute;top:0;left:-100%;width:60%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.12),rgba(168,85,247,.08),transparent);
+  transform:skewX(-20deg);transition:none}
+.cta:hover::before{animation:ctaSweep .8s ease forwards}
+@keyframes ctaPulse{0%,100%{box-shadow:0 0 20px rgba(168,85,247,.35),0 0 60px rgba(168,85,247,.15),0 0 100px rgba(0,212,255,.1),
+    inset 0 1px 0 rgba(255,255,255,.15)}50%{box-shadow:0 0 28px rgba(168,85,247,.5),0 0 80px rgba(168,85,247,.22),0 0 120px rgba(0,212,255,.18),
+    inset 0 1px 0 rgba(255,255,255,.2)}}
+@keyframes borderGlow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+@keyframes ctaSweep{0%{left:-100%}100%{left:120%}}
+
+/* ─── SCENARIO SCREEN (ROUND 1 INTRO) ─── */
+.scenario-room{position:relative;width:min(700px,90vw);text-align:center}
+.round-badge{display:inline-block;font-family:var(--font-h);font-size:.85rem;letter-spacing:4px;
+  padding:6px 24px;border:1.5px solid var(--cyan);border-radius:20px;color:var(--cyan);
+  text-shadow:0 0 12px rgba(0,212,255,.4);margin-bottom:8px;
+  animation:badgePop .6s .2s cubic-bezier(.34,1.56,.64,1) both;opacity:0}
+@keyframes badgePop{from{opacity:0;transform:scale(0) rotate(-10deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.round-title-glow{font-family:var(--font-h);font-size:clamp(2.2rem,6vw,3.5rem);letter-spacing:6px;
+  color:transparent;background:linear-gradient(135deg,#ffd700,#ff6b6b,#a855f7,#00d4ff);background-size:300% 300%;
+  -webkit-background-clip:text;background-clip:text;animation:titleShimmer 3s linear infinite,fadeUp .7s .3s both;
+  filter:drop-shadow(0 0 30px rgba(255,215,0,.3));margin-bottom:12px}
+@keyframes titleShimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.round-icons{display:flex;justify-content:center;gap:18px;margin-bottom:16px}
+.ri{font-size:2rem;display:inline-block;opacity:0;animation:iconBounce .5s cubic-bezier(.34,1.56,.64,1) both}
+.ri1{animation-delay:.5s}.ri2{animation-delay:.65s}.ri3{animation-delay:.8s}.ri4{animation-delay:.95s}.ri5{animation-delay:1.1s}
+@keyframes iconBounce{from{opacity:0;transform:translateY(30px) scale(0)}to{opacity:1;transform:translateY(0) scale(1)}}
+.ri{animation:iconBounce .5s cubic-bezier(.34,1.56,.64,1) both,iconFloat 2.5s ease-in-out infinite 1.5s}
+@keyframes iconFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.recruiter{font-size:4rem;margin-bottom:10px;filter:drop-shadow(0 0 20px rgba(0,212,255,.4));animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.scenario-text{font-size:1.1rem;font-weight:300;line-height:1.6;color:var(--text);max-width:560px;margin:0 auto 20px;min-height:3em}
+.scenario-text .company{color:var(--gold);font-weight:600;text-shadow:0 0 12px rgba(255,215,0,.3)}
+.scenario-text .typed-cursor{display:inline-block;width:2px;height:1.1em;background:var(--blue);margin-left:2px;
+  animation:blink .7s step-end infinite;vertical-align:text-bottom}
+@keyframes blink{50%{opacity:0}}
+.round-rules{display:flex;justify-content:center;gap:16px;margin-bottom:20px;opacity:0;animation:fadeUp .5s 1.8s both}
+.round-rules span{font-family:var(--font-h);font-size:.75rem;letter-spacing:1.5px;color:#c0c0d8;
+  padding:5px 14px;border:1px solid rgba(168,85,247,.25);border-radius:12px;
+  background:rgba(168,85,247,.08)}
+
+/* ─── MCQ SCREEN ─── */
+.mcq-header{display:flex;align-items:center;justify-content:space-between;width:min(780px,92vw);margin-bottom:24px}
+.progress-wrap{flex:1;height:6px;background:rgba(255,255,255,.06);border-radius:3px;margin-right:20px;overflow:hidden}
+.progress-bar{height:100%;background:linear-gradient(90deg,var(--purple),var(--magenta),var(--cyan));border-radius:3px;transition:width .5s ease;
+  box-shadow:0 0 10px rgba(168,85,247,.4)}
+.q-counter{font-family:var(--font-h);font-size:1.1rem;color:var(--purple);letter-spacing:2px;white-space:nowrap;
+  text-shadow:0 0 8px rgba(168,85,247,.3)}
+
+.timer-wrap{position:relative;width:72px;height:72px;margin-bottom:20px}
+.timer-svg{width:72px;height:72px;transform:rotate(-90deg)}
+.timer-bg{fill:none;stroke:rgba(255,255,255,.06);stroke-width:5}
+.timer-ring{fill:none;stroke:url(#timerGrad);stroke-width:5;stroke-linecap:round;
+  transition:stroke-dashoffset .3s linear,stroke .3s;filter:drop-shadow(0 0 6px rgba(168,85,247,.5))}
+.timer-ring.danger{stroke:var(--red);filter:drop-shadow(0 0 6px rgba(255,51,68,.6))}
+.timer-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-h);font-size:1.5rem;color:var(--text)}
+.timer-text.danger{color:var(--red);animation:timerPulse .5s ease-in-out infinite}
+@keyframes timerPulse{50%{transform:scale(1.15)}}
+
+.question-text{font-size:clamp(1.05rem,2.2vw,1.3rem);font-weight:500;text-align:center;
+  max-width:min(750px,90vw);margin-bottom:28px;line-height:1.6;min-height:3.2em}
+
+.options{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:min(750px,90vw)}
+.opt-card{position:relative;display:flex;align-items:center;padding:18px 22px;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:14px;cursor:pointer;
+  transition:all .3s cubic-bezier(.4,0,.2,1);overflow:hidden;user-select:none;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 4px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)}
+.opt-card:hover{border-color:rgba(168,85,247,.4);
+  box-shadow:0 0 25px rgba(168,85,247,.15),0 8px 24px rgba(0,0,0,.3);transform:translateY(-3px)}
+.opt-card .letter{font-family:var(--font-h);font-size:1.3rem;
+  background:linear-gradient(135deg,var(--purple),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+  margin-right:14px;min-width:24px}
+.opt-card .opt-text{font-size:1.05rem;font-weight:400;line-height:1.4}
+.opt-card.correct{border-color:var(--green)!important;background:rgba(0,255,136,.08)!important;
+  box-shadow:0 0 25px rgba(0,255,136,.2)!important}
+.opt-card.wrong{border-color:var(--red)!important;background:rgba(255,51,68,.08)!important;animation:shake .4s}
+.opt-card.disabled{pointer-events:none;opacity:.55}
+.opt-card.reveal-correct{border-color:var(--green)!important;background:rgba(0,255,136,.06)!important}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+
+.score-pop{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);font-family:var(--font-h);
+  font-size:2.5rem;color:var(--green);pointer-events:none;z-index:100;opacity:0;
+  text-shadow:0 0 20px rgba(0,255,136,.4)}
+.score-pop.show{animation:popUp .8s ease forwards}
+@keyframes popUp{0%{opacity:1;transform:translate(-50%,-50%) scale(.5)}50%{transform:translate(-50%,-80%) scale(1.1)}100%{opacity:0;transform:translate(-50%,-120%) scale(.9)}}
+
+/* ─── TRANSITION SCREEN ─── */
+.trans-check{font-size:3.5rem;color:var(--green);opacity:0;
+  animation:checkPop .6s .1s cubic-bezier(.34,1.56,.64,1) both;
+  text-shadow:0 0 40px rgba(0,255,136,.5);margin-bottom:10px}
+@keyframes checkPop{from{opacity:0;transform:scale(0) rotate(-180deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+.transition-text{font-family:var(--font-h);font-size:clamp(1.8rem,4.5vw,3.2rem);letter-spacing:5px;
+  color:transparent;background:linear-gradient(135deg,#ffd700,#ff6b6b,#a855f7,#00d4ff);background-size:300% 300%;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 35px rgba(255,215,0,.4));animation:fadeUp .6s .3s both,titleShimmer 3s linear infinite}
+.trans-sub{font-size:.95rem;color:#c0c0d8;margin-top:8px;opacity:0;animation:fadeUp .5s .6s both;letter-spacing:1px}
+.trans-icons{display:flex;justify-content:center;gap:20px;margin-top:20px}
+.ti{font-size:2.2rem;display:inline-block;opacity:0;animation:iconBounce .5s cubic-bezier(.34,1.56,.64,1) both}
+.ti1{animation-delay:.8s}.ti2{animation-delay:.95s}.ti3{animation-delay:1.1s}.ti4{animation-delay:1.25s}.ti5{animation-delay:1.4s}
+.ti{animation:iconBounce .5s cubic-bezier(.34,1.56,.64,1) both,iconFloat 2s ease-in-out infinite 1.8s}
+.trans-confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.confetti-piece{position:absolute;width:8px;height:8px;border-radius:2px;opacity:0;
+  animation:confettiFall 2.5s ease-in forwards}
+
+/* ─── SIMULATOR SCREEN ─── */
+.sim-title{font-family:var(--font-h);font-size:1.6rem;letter-spacing:3px;
+  color:transparent;background:linear-gradient(90deg,var(--purple),var(--cyan));
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 0 15px rgba(168,85,247,.3));margin-bottom:6px}
+.sim-sub{font-size:.9rem;color:#b8b8d4;margin-bottom:20px;font-weight:400}
+.sim-container{width:min(680px,94vw);display:flex;flex-direction:column;gap:16px}
+/* Client Card */
+.sim-client{padding:20px 24px;background:var(--glass);border:1px solid var(--glass-border);
+  border-radius:16px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06)}
+.sim-client-header{display:flex;align-items:center;gap:14px;margin-bottom:14px}
+.sim-avatar{font-size:2.4rem;width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  background:rgba(168,85,247,.12);border-radius:14px;border:1px solid rgba(168,85,247,.25)}
+.sim-client-info{flex:1}
+.sim-client-name{font-family:var(--font-h);font-size:1.1rem;letter-spacing:1px;color:var(--text)}
+.sim-client-co{font-size:.78rem;color:var(--purple);letter-spacing:.5px}
+.sim-problem{font-size:.9rem;color:rgba(255,255,255,.8);line-height:1.6}
+.sim-problem em{color:var(--gold);font-style:normal;font-weight:600}
+/* Metrics */
+.sim-metrics{display:flex;gap:10px}
+.sim-metric{flex:1;padding:12px;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.06);
+  border-radius:12px;text-align:center}
+.sim-metric-icon{font-size:1.3rem;margin-bottom:4px}
+.sim-metric-label{font-size:.7rem;letter-spacing:1.5px;color:#b8b8d4;text-transform:uppercase;
+  font-family:var(--font-h);margin-bottom:6px}
+.sim-metric-bar{height:6px;background:rgba(255,255,255,.06);border-radius:3px;overflow:hidden}
+.sim-metric-fill{height:100%;border-radius:3px;transition:width .8s cubic-bezier(.4,0,.2,1);width:50%}
+.sim-metric-fill.revenue{background:linear-gradient(90deg,#a855f7,#ec4899)}
+.sim-metric-fill.satisfaction{background:linear-gradient(90deg,#00d4ff,#00ff88)}
+.sim-metric-fill.efficiency{background:linear-gradient(90deg,#ffd700,#ff8800)}
+/* Step label */
+.sim-step{font-family:var(--font-h);font-size:.95rem;letter-spacing:2px;color:#e0e0f0;margin-top:6px;margin-bottom:8px;
+  text-shadow:0 0 10px rgba(255,255,255,.1)}
+/* Choices */
+.sim-choices{display:flex;flex-direction:column;gap:10px}
+.sim-choice{padding:18px 22px;background:linear-gradient(135deg,rgba(30,20,60,.85),rgba(20,15,45,.9));
+  border:1.5px solid rgba(168,85,247,.25);border-left:3px solid var(--cyan);
+  border-radius:14px;cursor:pointer;transition:all .35s cubic-bezier(.4,0,.2,1);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 4px 20px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.06);position:relative;overflow:hidden}
+.sim-choice:hover{border-color:rgba(168,85,247,.5);border-left-color:var(--magenta);transform:translateX(6px) scale(1.01);
+  box-shadow:0 0 30px rgba(168,85,247,.2),0 8px 28px rgba(0,0,0,.35);
+  background:linear-gradient(135deg,rgba(50,30,80,.9),rgba(30,20,55,.95))}
+.sim-choice:active{transform:translateX(3px) scale(.99)}
+.sim-choice.disabled{pointer-events:none;opacity:.55}
+.sim-choice.selected{outline:2px solid #fff;outline-offset:2px;opacity:1!important;
+  box-shadow:0 0 30px rgba(255,255,255,.15)!important}
+.sim-choice.selected.best{outline-color:var(--green)}
+.sim-choice.selected.ok{outline-color:var(--gold)}
+.sim-choice.selected.bad{outline-color:var(--red)}
+.sim-choice.best{border-color:var(--green)!important;border-left-color:var(--green)!important;
+  background:linear-gradient(135deg,rgba(0,255,136,.1),rgba(0,80,50,.15))!important;
+  box-shadow:0 0 25px rgba(0,255,136,.15);opacity:1!important}
+.sim-choice.ok{border-color:var(--gold)!important;border-left-color:var(--gold)!important;
+  background:linear-gradient(135deg,rgba(255,215,0,.08),rgba(100,80,0,.1))!important;opacity:1!important}
+.sim-choice.bad{border-color:var(--red)!important;border-left-color:var(--red)!important;
+  background:linear-gradient(135deg,rgba(255,51,68,.08),rgba(80,20,20,.1))!important;opacity:.7!important}
+.sim-choice-tool{font-family:var(--font-h);font-size:1.05rem;letter-spacing:1.5px;
+  color:var(--cyan);margin-bottom:6px;text-shadow:0 0 12px rgba(0,212,255,.3)}
+.sim-choice-text{font-size:.95rem;color:#e0e0f0;line-height:1.55;font-weight:400}
+.sim-choice-pts{position:absolute;right:16px;top:50%;transform:translateY(-50%);font-family:var(--font-h);
+  font-size:1.1rem;letter-spacing:1px;opacity:0;transition:opacity .4s;font-weight:700}
+.sim-choice.best .sim-choice-pts,.sim-choice.ok .sim-choice-pts,.sim-choice.bad .sim-choice-pts{opacity:1}
+/* Outcome */
+.sim-outcome{padding:18px 22px;border-radius:14px;line-height:1.6;
+  color:rgba(255,255,255,.9);display:none;animation:fadeUp .5s ease forwards;
+  border:1.5px solid rgba(255,255,255,.08);backdrop-filter:blur(10px);margin-top:10px}
+.sim-verdict{font-family:var(--font-h);font-size:1rem;letter-spacing:2px;margin-bottom:8px}
+.sim-outcome-text{font-size:.9rem;color:#d0d0e4;line-height:1.5}
+.sim-outcome.good{background:linear-gradient(135deg,rgba(0,255,136,.08),rgba(0,80,50,.12));
+  border-color:rgba(0,255,136,.3);border-left:3px solid var(--green)}
+.sim-outcome.good .sim-verdict{color:var(--green);text-shadow:0 0 12px rgba(0,255,136,.3)}
+.sim-outcome.mid{background:linear-gradient(135deg,rgba(255,215,0,.07),rgba(100,80,0,.1));
+  border-color:rgba(255,215,0,.25);border-left:3px solid var(--gold)}
+.sim-outcome.mid .sim-verdict{color:var(--gold);text-shadow:0 0 12px rgba(255,215,0,.3)}
+.sim-outcome.poor{background:linear-gradient(135deg,rgba(255,51,68,.08),rgba(80,20,20,.12));
+  border-color:rgba(255,51,68,.25);border-left:3px solid var(--red)}
+.sim-outcome.poor .sim-verdict{color:var(--red);text-shadow:0 0 12px rgba(255,51,68,.3)}
+.sim-outcome.visible{display:block}
+
+.match-btns{margin-top:28px;display:flex;gap:14px}
+.btn{font-family:var(--font-h);font-size:1.1rem;letter-spacing:2px;padding:14px 40px;
+  border:1px solid var(--glass-border);background:var(--glass);color:var(--text);cursor:pointer;
+  text-transform:uppercase;transition:all .3s cubic-bezier(.4,0,.2,1);border-radius:12px;
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  box-shadow:0 4px 16px rgba(0,0,0,.2),inset 0 1px 0 rgba(255,255,255,.06)}
+.btn:hover{transform:translateY(-2px);border-color:rgba(168,85,247,.4);
+  box-shadow:0 0 25px rgba(168,85,247,.15),0 8px 24px rgba(0,0,0,.3);
+  background:rgba(168,85,247,.15)}
+.btn:disabled{opacity:.3;pointer-events:none}
+.btn.gold{border-color:rgba(255,215,0,.3);color:var(--gold);
+  background:rgba(255,215,0,.06)}
+.btn.gold:hover{background:rgba(255,215,0,.15);border-color:rgba(255,215,0,.5);
+  box-shadow:0 0 25px rgba(255,215,0,.15),0 8px 24px rgba(0,0,0,.3)}
+
+/* ─── RESULTS SCREEN ─── */
+#screen-results{overflow-y:auto;padding:20px 0;justify-content:flex-start;padding-top:max(12px,3vh)}
+.results-box{padding:28px 32px;background:var(--glass);border:1px solid var(--glass-border);border-radius:24px;
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:0 8px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.08);
+  text-align:center;max-width:520px;width:90vw;position:relative;overflow:visible}
+.results-box::before{content:'';position:absolute;top:-1px;left:20%;right:20%;height:2px;
+  background:linear-gradient(90deg,transparent,var(--purple),var(--magenta),var(--cyan),transparent);
+  border-radius:2px}
+
+/* Badge */
+.res-badge{font-size:2.8rem;margin-bottom:4px;opacity:0;animation:badgeDrop .8s .3s cubic-bezier(.34,1.56,.64,1) forwards}
+@keyframes badgeDrop{from{opacity:0;transform:scale(0) rotate(-30deg)}to{opacity:1;transform:scale(1) rotate(0)}}
+
+.results-title{font-family:var(--font-h);font-size:clamp(1.4rem,3.5vw,2rem);letter-spacing:3px;margin-bottom:6px;opacity:0;
+  animation:fadeSlideUp .5s .5s forwards}
+@keyframes fadeSlideUp{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+
+.total-score{font-size:clamp(3rem,8vw,4.2rem);font-family:var(--font-h);letter-spacing:4px;margin-bottom:0;
+  opacity:0;animation:fadeSlideUp .5s .7s forwards}
+.total-label{font-size:.85rem;color:#b8b8d4;letter-spacing:2px;margin-bottom:4px;opacity:0;animation:fadeSlideUp .4s .8s forwards}
+
+.results-grade{font-family:var(--font-h);font-size:clamp(1.3rem,3vw,1.8rem);letter-spacing:3px;margin-bottom:8px;
+  opacity:0;animation:gradeReveal .6s .9s forwards}
+@keyframes gradeReveal{0%{opacity:0;transform:scale(.5) translateY(10px);filter:blur(8px)}
+  100%{opacity:1;transform:scale(1) translateY(0);filter:blur(0)}}
+
+.res-message{font-size:.95rem;font-weight:400;color:#c8c8e0;line-height:1.5;margin-bottom:14px;
+  max-width:400px;margin-left:auto;margin-right:auto;opacity:0;animation:fadeSlideUp .5s 1.1s forwards}
+
+/* Score bars */
+.results-breakdown{width:100%;margin-bottom:14px;opacity:0;animation:fadeSlideUp .5s 1.3s forwards}
+.result-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.9rem}
+.result-row .label{color:#c0c0d8;font-weight:400;min-width:110px;text-align:left;font-size:.9rem}
+.score-bar-wrap{flex:1;height:8px;background:rgba(255,255,255,.06);border-radius:4px;overflow:hidden}
+.score-bar{height:100%;border-radius:4px;width:0;transition:width 1.2s cubic-bezier(.4,0,.2,1) 1.5s}
+.score-bar.mcq-bar{background:linear-gradient(90deg,var(--purple),var(--magenta))}
+.score-bar.match-bar{background:linear-gradient(90deg,var(--cyan),var(--green))}
+.result-row .value{font-family:var(--font-h);font-size:1rem;letter-spacing:1px;min-width:70px;text-align:right}
+
+/* Actions */
+.res-actions{margin-bottom:12px;opacity:0;animation:fadeSlideUp .5s 1.5s forwards}
+.res-actions .btn{padding:12px 36px;font-size:1rem}
+
+/* Grade-specific glow borders */
+.results-box.grade-gold{border-color:rgba(255,215,0,.25);box-shadow:0 0 60px rgba(255,215,0,.1),0 8px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,215,0,.1)}
+.results-box.grade-blue{border-color:rgba(0,212,255,.2);box-shadow:0 0 40px rgba(0,212,255,.08),0 8px 40px rgba(0,0,0,.3),inset 0 1px 0 rgba(0,212,255,.08)}
+.results-box.grade-orange{border-color:rgba(255,136,0,.2);box-shadow:0 0 30px rgba(255,136,0,.06),0 8px 40px rgba(0,0,0,.3)}
+.results-box.grade-red{border-color:rgba(255,51,68,.2);box-shadow:0 0 30px rgba(255,51,68,.06),0 8px 40px rgba(0,0,0,.3)}
+
+/* Share section */
+.share-section{opacity:0;animation:fadeSlideUp .5s 1.7s forwards;margin-top:4px}
+.share-label{font-family:var(--font-h);font-size:.85rem;letter-spacing:3px;color:#b8b8d4;margin-bottom:8px}
+.share-buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.share-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--glass-border);
+  background:var(--glass);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .3s cubic-bezier(.4,0,.2,1);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.share-btn svg{width:20px;height:20px}
+.share-btn:hover{transform:translateY(-3px) scale(1.08)}
+.share-linkedin:hover{background:rgba(10,102,194,.3);border-color:rgba(10,102,194,.5);box-shadow:0 0 20px rgba(10,102,194,.2)}
+.share-facebook:hover{background:rgba(24,119,242,.3);border-color:rgba(24,119,242,.5);box-shadow:0 0 20px rgba(24,119,242,.2)}
+.share-insta:hover{background:linear-gradient(135deg,rgba(131,58,180,.3),rgba(253,29,29,.2),rgba(252,176,69,.2));
+  border-color:rgba(225,48,108,.5);box-shadow:0 0 20px rgba(225,48,108,.2)}
+.share-snap:hover{background:rgba(255,252,0,.15);border-color:rgba(255,252,0,.4);color:#FFFC00;box-shadow:0 0 20px rgba(255,252,0,.15)}
+.share-whatsapp:hover{background:rgba(37,211,102,.25);border-color:rgba(37,211,102,.5);box-shadow:0 0 20px rgba(37,211,102,.2)}
+.share-x:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.25);box-shadow:0 0 20px rgba(255,255,255,.1)}
+.share-copy:hover{background:rgba(168,85,247,.2);border-color:rgba(168,85,247,.4);box-shadow:0 0 20px rgba(168,85,247,.15)}
+
+.copy-toast{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);
+  background:rgba(0,255,136,.15);border:1px solid rgba(0,255,136,.3);color:var(--green);
+  padding:8px 20px;border-radius:8px;font-size:.85rem;font-weight:500;
+  backdrop-filter:blur(8px);transition:opacity .3s}
+.copy-toast.show{opacity:1!important;display:block!important}
+
+/* ─── END CARD SCREEN ─── */
+.endcard-box{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  max-width:600px;width:90%;text-align:center;animation:fadeSlideUp .7s both}
+.endcard-img{width:100%;max-width:520px;border-radius:16px;margin-bottom:18px;
+  box-shadow:0 0 40px rgba(168,85,247,.3),0 0 80px rgba(0,212,255,.15);
+  border:2px solid rgba(255,255,255,.1);animation:imgGlow 3s ease-in-out infinite alternate}
+@keyframes imgGlow{0%{box-shadow:0 0 30px rgba(168,85,247,.3),0 0 60px rgba(0,212,255,.1)}
+  100%{box-shadow:0 0 50px rgba(168,85,247,.5),0 0 100px rgba(0,212,255,.25)}}
+.endcard-text{font-family:var(--font-h);font-size:clamp(1.4rem,4vw,2rem);letter-spacing:3px;
+  color:transparent;background:linear-gradient(135deg,#ffd700,#00d4ff,#a855f7);background-size:300% 300%;
+  -webkit-background-clip:text;background-clip:text;animation:titleShimmer 3s linear infinite;
+  filter:drop-shadow(0 0 20px rgba(255,215,0,.3));margin-bottom:4px}
+
+/* ─── CONFETTI ─── */
+.confetti-piece{position:fixed;width:10px;height:10px;z-index:200;pointer-events:none;border-radius:2px;opacity:0}
+
+/* ─── UTILS ─── */
+.mb-4{margin-bottom:16px}.mb-8{margin-bottom:32px}
+.hidden{display:none!important}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:700px){
+  .options{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .screen{justify-content:flex-start;padding:6px 6px 10px}
+  .sim-title{font-size:clamp(.9rem,3.5vw,1.1rem);margin-bottom:2px}
+  .sim-sub{font-size:.72rem;margin-bottom:6px;display:none}
+  .sim-container{padding:4px}
+  .sim-client{padding:8px 10px;margin-bottom:6px}
+  .sim-client-problem{font-size:.78rem;line-height:1.25;margin-top:4px}
+  .sim-avatar{width:32px;height:32px;font-size:1rem}
+  .sim-client-name{font-size:.85rem}
+  .sim-client-company{font-size:.68rem}
+  .sim-metrics{display:flex;gap:4px;margin-bottom:6px}
+  .sim-metric{padding:6px 4px;border-radius:6px}
+  .sim-metric-icon{font-size:.85rem;margin-bottom:1px}
+  .sim-metric-label{font-size:.5rem;margin-bottom:2px}
+  .sim-metric-bar{height:4px}
+  .sim-step{font-size:.68rem;margin-top:0;margin-bottom:4px}
+  .sim-choices{gap:5px}
+  .sim-choice{padding:12px 14px;border-radius:10px;border-left-width:3px}
+  .sim-choice-tool{font-size:.85rem;margin-bottom:3px}
+  .sim-choice-text{font-size:.82rem;line-height:1.3}
+  .sim-choice-pts{font-size:.75rem}
+  .mcq-header{padding:0 4px;margin-bottom:4px !important}
+  .q-counter{font-size:.6rem}
+  .progress-wrap{height:3px}
+
+  /* Round 1 scenario screen */
+  .round-badge{font-size:.7rem;letter-spacing:3px;padding:4px 16px;margin-bottom:4px}
+  .round-title-glow{font-size:clamp(1.6rem,8vw,2.2rem);letter-spacing:4px;margin-bottom:8px}
+  .round-icons{gap:12px;margin-bottom:10px}
+  .ri{font-size:1.4rem}
+  .round-rules{gap:8px;margin-bottom:12px;flex-wrap:wrap;justify-content:center}
+  .round-rules span{font-size:.65rem;padding:4px 10px;letter-spacing:1px}
+  .scenario-text{font-size:.82rem!important}
+  .recruiter{font-size:2rem!important;margin-bottom:6px!important}
+
+  /* Transition screen */
+  .trans-check{font-size:2.5rem;margin-bottom:6px}
+  .transition-text{font-size:clamp(1.1rem,5vw,1.6rem)!important}
+  .trans-sub{font-size:.78rem;margin-top:4px}
+  .trans-icons{gap:14px;margin-top:12px}
+  .ti{font-size:1.6rem}
+
+  /* Section 2 verdict & outcome */
+  .sim-verdict{font-size:.8rem;letter-spacing:1.5px;margin-bottom:4px}
+  .sim-outcome-text{font-size:.78rem;line-height:1.4}
+  .sim-outcome{padding:10px 12px!important;margin-top:6px!important}
+  .sim-choice.selected{outline-width:1.5px;outline-offset:1px}
+
+  /* End card */
+  .endcard-img{max-width:320px;border-radius:12px;margin-bottom:12px}
+  .endcard-text{font-size:clamp(1rem,5vw,1.4rem);letter-spacing:2px}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+<div class="grid-bg"></div>
+<div class="scanlines"></div>
+
+<div class="letterbox letterbox-top" id="lb-top"></div>
+<div class="letterbox letterbox-bot" id="lb-bot"></div>
+
+<!-- BOOT SPLASH -->
+<div id="boot-splash">
+  <div class="boot-grid"></div>
+  <div class="boot-hex" id="boot-hex"></div>
+  <div class="boot-vignette"></div>
+  <div class="boot-center">
+    <div class="boot-icon">🧠</div>
+    <div class="boot-text">INTERNSHIP CRACKER</div>
+    <div class="boot-sub">INITIALISING SYSTEM</div>
+    <div class="boot-bar-wrap"><div class="boot-bar" id="boot-bar"></div></div>
+    <div class="boot-log" id="boot-log">STANDBY...</div>
+  </div>
+</div>
+
+<!-- INTRO -->
+<div class="screen" id="screen-intro">
+  <div class="intro-logo-wrap"><img class="intro-logo" src="internship-cracker-logo.png" alt="AI Internship Cracker"></div>
+  <div class="intro-sub">AI IN BUSINESS EDITION</div>
+  <div class="intro-chapter">Chapter 1</div>
+  <button class="cta" onclick="startScenario()">ENTER THE INTERVIEW ROOM</button>
+</div>
+
+<!-- SCENARIO -->
+<div class="screen" id="screen-scenario">
+  <div class="scenario-room">
+    <div class="round-badge">ROUND 1</div>
+    <div class="round-title-glow">SPEED QUIZ</div>
+    <div class="round-icons">
+      <span class="ri ri1">🧠</span><span class="ri ri2">⚡</span><span class="ri ri3">📊</span>
+      <span class="ri ri4">🤖</span><span class="ri ri5">🎯</span>
+    </div>
+    <div class="recruiter">&#x1F9D1;&#x200D;&#x1F4BC;</div>
+    <div class="scenario-text" id="scenario-text"></div>
+    <div class="round-rules">
+      <span>6 Questions</span><span>30s Each</span><span>10 pts / Correct</span>
+    </div>
+    <button class="btn gold hidden" id="btn-begin" onclick="startMCQ()">LET'S GO!</button>
+  </div>
+</div>
+
+<!-- MCQ -->
+<div class="screen" id="screen-mcq">
+  <div class="mcq-header">
+    <div class="progress-wrap"><div class="progress-bar" id="progress-bar"></div></div>
+    <div class="q-counter" id="q-counter">Q1 / 6</div>
+  </div>
+  <div class="timer-wrap" id="timer-wrap">
+    <svg class="timer-svg" viewBox="0 0 80 80">
+      <defs><linearGradient id="timerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#a855f7"/><stop offset="50%" stop-color="#ec4899"/><stop offset="100%" stop-color="#06b6d4"/>
+      </linearGradient></defs>
+      <circle class="timer-bg" cx="40" cy="40" r="34"/>
+      <circle class="timer-ring" id="timer-ring" cx="40" cy="40" r="34"/>
+    </svg>
+    <div class="timer-text" id="timer-text">30</div>
+  </div>
+  <div class="question-text" id="q-text"></div>
+  <div class="options" id="options"></div>
+</div>
+
+<!-- TRANSITION -->
+<div class="screen" id="screen-transition">
+  <div class="trans-confetti" id="trans-confetti"></div>
+  <div class="trans-check">&#10003;</div>
+  <div class="transition-text" id="transition-text"></div>
+  <div class="trans-sub" id="trans-sub"></div>
+  <div class="trans-icons">
+    <span class="ti ti1">💼</span><span class="ti ti2">🚀</span><span class="ti ti3">💡</span>
+    <span class="ti ti4">📈</span><span class="ti ti5">🔥</span>
+  </div>
+</div>
+
+<!-- BUSINESS SIMULATOR -->
+<div class="screen" id="screen-matching">
+  <div class="mcq-header" style="margin-bottom:8px">
+    <div class="progress-wrap"><div class="progress-bar" id="match-progress-bar"></div></div>
+    <div class="q-counter" id="match-counter">CASE 1 / 4</div>
+  </div>
+  <div class="sim-title">AI CONSULTANT CHALLENGE</div>
+  <div class="sim-sub">You're an AI consultant. Solve real business problems using the right tools & strategy.</div>
+  <div class="sim-container">
+    <div class="sim-client">
+      <div class="sim-client-header">
+        <div class="sim-avatar" id="sim-avatar"></div>
+        <div class="sim-client-info">
+          <div class="sim-client-name" id="sim-client-name"></div>
+          <div class="sim-client-co" id="sim-client-co"></div>
+        </div>
+      </div>
+      <div class="sim-problem" id="sim-problem"></div>
+    </div>
+    <div class="sim-metrics">
+      <div class="sim-metric"><div class="sim-metric-icon">📈</div><div class="sim-metric-label">Revenue</div>
+        <div class="sim-metric-bar"><div class="sim-metric-fill revenue" id="met-revenue"></div></div></div>
+      <div class="sim-metric"><div class="sim-metric-icon">😊</div><div class="sim-metric-label">Satisfaction</div>
+        <div class="sim-metric-bar"><div class="sim-metric-fill satisfaction" id="met-satisfaction"></div></div></div>
+      <div class="sim-metric"><div class="sim-metric-icon">⚡</div><div class="sim-metric-label">Efficiency</div>
+        <div class="sim-metric-bar"><div class="sim-metric-fill efficiency" id="met-efficiency"></div></div></div>
+    </div>
+    <div class="sim-step" id="sim-step">STEP 1: CHOOSE YOUR APPROACH</div>
+    <div class="sim-choices" id="sim-choices"></div>
+    <div class="sim-outcome" id="sim-outcome"></div>
+  </div>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="screen-results">
+  <div class="results-box" id="results-box">
+    <div class="res-badge" id="res-badge"></div>
+    <div class="results-title" id="res-title"></div>
+    <div class="total-score" id="res-score">0</div>
+    <div class="total-label">OUT OF 100</div>
+    <div class="results-grade" id="res-grade"></div>
+    <div class="res-message" id="res-message"></div>
+    <div class="results-breakdown">
+      <div class="result-row">
+        <span class="label">MCQ Round</span>
+        <div class="score-bar-wrap"><div class="score-bar" id="bar-mcq"></div></div>
+        <span class="value" id="res-mcq">0 / 60</span>
+      </div>
+      <div class="result-row">
+        <span class="label">AI Consultant</span>
+        <div class="score-bar-wrap"><div class="score-bar" id="bar-match"></div></div>
+        <span class="value" id="res-match">0 / 40</span>
+      </div>
+    </div>
+    <div class="res-actions">
+      <button class="btn gold" onclick="restartGame()">TRY AGAIN</button>
+    </div>
+    <div class="share-section hidden" id="share-section">
+      <div class="share-label">SHARE YOUR SCORE</div>
+      <div class="share-buttons">
+        <button class="share-btn share-linkedin" onclick="shareScore('linkedin')" title="LinkedIn">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.47 2H3.53A1.45 1.45 0 002 3.47v17.06A1.45 1.45 0 003.47 22h17.06A1.45 1.45 0 0022 20.53V3.47A1.45 1.45 0 0020.47 2zM8.09 18.74h-3v-9h3v9zM6.59 8.48a1.56 1.56 0 110-3.12 1.56 1.56 0 010 3.12zM18.91 18.74h-3v-4.38c0-1.05-.02-2.38-1.45-2.38-1.45 0-1.67 1.13-1.67 2.31v4.45h-3v-9h2.88v1.23h.04a3.16 3.16 0 012.85-1.56c3.04 0 3.6 2 3.6 4.61v4.72z"/></svg>
+        </button>
+        <button class="share-btn share-facebook" onclick="shareScore('facebook')" title="Facebook">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M24 12.07C24 5.41 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.1 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.95.93-1.95 1.87v2.26h3.32l-.53 3.5h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>
+        </button>
+        <button class="share-btn share-insta" onclick="shareScore('instagram')" title="Instagram">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.97.24 2.44.41.61.24 1.05.52 1.51.98.46.46.74.9.98 1.51.17.47.36 1.27.41 2.44.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.24 1.97-.41 2.44-.24.61-.52 1.05-.98 1.51-.46.46-.9.74-1.51.98-.47.17-1.27.36-2.44.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.97-.24-2.44-.41a4.06 4.06 0 01-1.51-.98 4.06 4.06 0 01-.98-1.51c-.17-.47-.36-1.27-.41-2.44C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.24-1.97.41-2.44.24-.61.52-1.05.98-1.51.46-.46.9-.74 1.51-.98.47-.17 1.27-.36 2.44-.41C8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.78.3-1.44.71-2.1 1.37A5.89 5.89 0 00.63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.3.78.71 1.44 1.37 2.1.66.66 1.32 1.07 2.1 1.37.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56.78-.3 1.44-.71 2.1-1.37.66-.66 1.07-1.32 1.37-2.1.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.89 5.89 0 00-1.37-2.1A5.89 5.89 0 0019.86.63C19.1.33 18.22.13 16.95.07 15.67.01 15.26 0 12 0zm0 5.84a6.16 6.16 0 100 12.32 6.16 6.16 0 000-12.32zM12 16a4 4 0 110-8 4 4 0 010 8zm7.85-10.4a1.44 1.44 0 11-2.88 0 1.44 1.44 0 012.88 0z"/></svg>
+        </button>
+        <button class="share-btn share-snap" onclick="shareScore('snapchat')" title="Snapchat">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.21 0c3.09.01 5.12 2.15 5.56 5.44.07.49.07 1.07.04 1.8l-.01.2c-.01.35-.03.6.08.77.12.18.38.3.8.44l.16.05c.96.32 1.5.67 1.6 1.14.08.39-.14.79-.96 1.06-.12.04-.27.08-.44.12l-.32.08c-.64.15-1.43.34-1.62.69-.12.23-.05.55.22 1a8.93 8.93 0 003.2 3.15c.55.32 1.14.54 1.7.64.3.06.48.26.5.5.03.34-.3.7-.99 1.05-.84.42-1.87.7-2.67.82-.08.12-.17.41-.23.62l-.04.14c-.1.33-.36.5-.77.5-.24 0-.53-.05-.89-.14a5.9 5.9 0 00-1.32-.16c-.45 0-.81.06-1.14.17-.5.18-.95.5-1.42.84-.7.52-1.5 1.1-2.75 1.14h-.1c-1.25-.04-2.04-.62-2.75-1.14a4.8 4.8 0 00-1.42-.84 3.67 3.67 0 00-1.14-.17c-.46.01-.9.07-1.33.16-.35.09-.64.14-.88.14-.45 0-.7-.19-.78-.5l-.04-.14c-.06-.21-.15-.5-.23-.62-.8-.12-1.83-.4-2.67-.82-.69-.35-1.02-.71-.99-1.06.02-.23.2-.43.5-.49a6.1 6.1 0 001.7-.64 8.93 8.93 0 003.2-3.15c.27-.45.34-.77.22-1-.19-.35-1-.54-1.62-.69l-.32-.08c-.17-.04-.32-.08-.44-.12-.82-.27-1.04-.67-.96-1.06.1-.47.64-.82 1.6-1.14l.16-.05c.42-.14.68-.26.8-.44.11-.17.09-.42.08-.77l-.01-.2c-.03-.73-.03-1.31.04-1.8C6.87 2.15 8.9.01 12 0h.21z"/></svg>
+        </button>
+        <button class="share-btn share-whatsapp" onclick="shareScore('whatsapp')" title="WhatsApp">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15s-.77.97-.94 1.17c-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.14-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.58c-.2 0-.52.07-.79.37s-1.04 1.02-1.04 2.49 1.07 2.89 1.22 3.09c.15.2 2.1 3.21 5.1 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.58-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.42-.07-.12-.27-.2-.57-.34m-5.44 7.43h-.02a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89a9.83 9.83 0 017 2.9 9.82 9.82 0 012.9 7c0 5.45-4.43 9.88-9.88 9.88M20.52 3.48A11.78 11.78 0 0012.05 0C5.49 0 .16 5.33.16 11.88c0 2.1.55 4.14 1.58 5.95L0 24l6.3-1.65a11.87 11.87 0 005.69 1.45h.01c6.55 0 11.88-5.33 11.88-11.88 0-3.17-1.24-6.15-3.48-8.4"/></svg>
+        </button>
+        <button class="share-btn share-x" onclick="shareScore('x')" title="X / Twitter">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.24 2.25h3.31l-7.23 8.26 8.51 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.17 2.25h6.83l4.72 6.24 5.52-6.24zm-1.16 17.52h1.84L7.08 4.13H5.12l11.96 15.64z"/></svg>
+        </button>
+        <button class="share-btn share-copy" onclick="shareScore('copy')" title="Copy Link">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>
+        </button>
+      </div>
+      <div class="copy-toast hidden" id="copy-toast">Copied to clipboard!</div>
+    </div>
+  </div>
+</div>
+
+
+<div class="score-pop" id="score-pop"></div>
+
+<script>
+/* ═══════════════════════════════════════════
+   PARTICLE SYSTEM
+   ═══════════════════════════════════════════ */
+const cvs=document.getElementById('particles'),ctx=cvs.getContext('2d');
+let W,H;
+function resizeCvs(){W=cvs.width=innerWidth;H=cvs.height=innerHeight}
+resizeCvs();addEventListener('resize',resizeCvs);
+
+const PARTICLES=[];
+for(let i=0;i<80;i++) PARTICLES.push({
+  x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  vx:(Math.random()-.5)*.4,vy:(Math.random()-.5)*.4,
+  r:Math.random()*2+1,
+  color:['rgba(168,85,247,','rgba(236,72,153,','rgba(6,182,212,','rgba(255,215,0,'][Math.random()*4|0]
+});
+
+function drawParticles(){
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<PARTICLES.length;i++){
+    const p=PARTICLES[i];
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=p.color+'.6)';ctx.fill();
+    for(let j=i+1;j<PARTICLES.length;j++){
+      const q=PARTICLES[j],dx=p.x-q.x,dy=p.y-q.y,d=dx*dx+dy*dy;
+      if(d<14000){ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);
+        ctx.strokeStyle=p.color+(0.12*(1-d/14000))+')';ctx.stroke()}
+    }
+  }
+  requestAnimationFrame(drawParticles);
+}
+drawParticles();
+
+/* ═══════════════════════════════════════════
+   LETTERBOX
+   ═══════════════════════════════════════════ */
+setTimeout(()=>{document.getElementById('lb-top').classList.add('hide-top');
+  document.getElementById('lb-bot').classList.add('hide-bot')},1500);
+
+/* ═══════════════════════════════════════════
+   UTILITY
+   ═══════════════════════════════════════════ */
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[b[i],b[j]]=[b[j],b[i]]}return b}
+function showScreen(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active')}
+
+/* ═══════════════════════════════════════════
+   QUESTION BANK — 36 MCQs (6 categories × 6 questions)
+   correct = index of correct answer (0-based)
+   ═══════════════════════════════════════════ */
+const MCQ_BANK=[
+
+/* ═══ AI TOOLS IN BUSINESS — 6 Qs ═══ */
+{cat:"tools",q:"A marketing team wants to auto-generate ad copy variations. Which approach is most effective?",
+ opts:["Use an LLM like Claude with prompt templates for tone/audience","Manually write 50 variations","Use a spreadsheet VLOOKUP","Run a SQL query on the CRM"],correct:0},
+{cat:"tools",q:"Your manager asks you to set up: 'New support ticket → Slack alert → log in Google Sheets.' Best tool?",
+ opts:["Power BI","n8n or Zapier for workflow automation","Tableau Prep","Microsoft Word macros"],correct:1},
+{cat:"tools",q:"What does RAG (Retrieval-Augmented Generation) do when added to a chatbot?",
+ opts:["Makes the chatbot faster at typing","Lets the LLM pull from company docs before answering, reducing hallucinations","Adds voice capabilities","Encrypts all responses automatically"],correct:1},
+{cat:"tools",q:"An HR team wants to screen 500 CVs for relevant skills. Which AI approach saves the most time?",
+ opts:["Read each CV manually and highlight keywords","Use an NLP-based tool to extract and rank skill matches automatically","Print all CVs and sort by page count","Send a mass email asking candidates to self-rate"],correct:1},
+{cat:"tools",q:"Power BI Gateway is used in an enterprise primarily to:",
+ opts:["Design logos for reports","Connect on-premises data sources to cloud-based Power BI dashboards","Send emails to stakeholders","Replace the need for SQL databases"],correct:1},
+{cat:"tools",q:"A finance team uses Copilot in Excel to 'explain this data.' What is Copilot actually doing?",
+ opts:["Running a Google search","Analysing patterns in the selected cells and generating natural-language insights","Printing the spreadsheet","Sending data to an external API"],correct:1},
+
+/* ═══ ANALYTICS TYPES & METHODS — 6 Qs ═══ */
+{cat:"analytics",q:"A retailer sees sales dropped 15% last quarter. Which analytics type answers 'why did it drop?'",
+ opts:["Descriptive analytics","Diagnostic analytics — it digs into causes behind the numbers","Prescriptive analytics","Real-time analytics"],correct:1},
+{cat:"analytics",q:"An e-commerce funnel shows 80% cart abandonment. Which analysis identifies where users drop off?",
+ opts:["Cohort analysis","Funnel analysis — it maps each step and shows conversion drop-offs","Sentiment analysis","Time-series forecasting"],correct:1},
+{cat:"analytics",q:"What makes a metric a 'vanity metric'?",
+ opts:["It looks impressive (e.g. total page views) but doesn't drive actionable business decisions","It is displayed on a dashboard","It was created by the CEO","It uses percentages instead of raw numbers"],correct:0},
+{cat:"analytics",q:"A subscription app wants to understand how users acquired in January behave vs those from March. Best approach?",
+ opts:["A/B testing","Cohort analysis — grouping users by acquisition date and tracking behaviour over time","Regression analysis","Building a neural network"],correct:1},
+{cat:"analytics",q:"What does 'attribution modelling' help a marketing team determine?",
+ opts:["Which ad platform's servers are fastest","Which marketing touchpoints contribute most to a customer converting","The best time to post on social media","How many employees work in marketing"],correct:1},
+{cat:"analytics",q:"Net Promoter Score (NPS) segments customers into Promoters, Passives, and Detractors. What does it primarily measure?",
+ opts:["Website load speed","Customer loyalty and likelihood to recommend the product","Employee satisfaction","Ad click-through rates"],correct:1},
+
+/* ═══ ML BASICS FOR BUSINESS — 6 Qs ═══ */
+{cat:"ml",q:"A bank wants to predict whether a loan applicant will default (yes/no). Is this classification or regression?",
+ opts:["Regression — because it involves money","Classification — the model predicts a category (default or not)","Neither — this requires manual review only","Clustering"],correct:1},
+{cat:"ml",q:"A company wants to forecast next quarter's revenue in dollars. Is this classification or regression?",
+ opts:["Classification — revenue is a business metric","Regression — the model predicts a continuous numerical value","Unsupervised learning","It cannot be done with ML"],correct:1},
+{cat:"ml",q:"In ML, why do we split data into training, validation, and test sets?",
+ opts:["To make the dataset smaller and faster","Training builds the model, validation tunes it, test gives a final unbiased performance check","It's just an industry tradition with no real purpose","Only deep learning needs this split"],correct:1},
+{cat:"ml",q:"In a churn-prediction model, customer age, monthly spend, and support tickets are examples of:",
+ opts:["Labels — what the model predicts","Features — input variables the model uses to make predictions","Hyperparameters","Loss functions"],correct:1},
+{cat:"ml",q:"What does 'overfitting' mean and why is it a problem?",
+ opts:["The model memorises training data noise and performs poorly on new unseen data","The model trains too quickly","The dataset is too large","The model is too simple to learn anything"],correct:0},
+{cat:"ml",q:"A retail model predicts which customers will churn. The 'label' in this dataset is:",
+ opts:["Customer name","The churned/not-churned column — the target variable the model learns to predict","Purchase date","Store location"],correct:1},
+
+/* ═══ DIGITAL TRANSFORMATION SCENARIOS — 6 Qs ═══ */
+{cat:"transform",q:"A logistics company automates route planning with AI, reducing fuel costs 20%. This is an example of digital transformation in:",
+ opts:["Marketing","Operations — AI optimises supply chain and logistics processes","Human Resources","Accounting"],correct:1},
+{cat:"transform",q:"An insurance firm uses an AI chatbot for claims intake, cutting processing time from 3 days to 3 hours. The biggest business benefit is:",
+ opts:["Cheaper office furniture","Faster customer service, improved satisfaction, and reduced operational costs","More social media followers","Better WiFi in the office"],correct:1},
+{cat:"transform",q:"HR deploys an AI tool to identify employees at risk of leaving based on engagement surveys. This is an example of:",
+ opts:["Descriptive analytics","Predictive analytics applied to workforce retention","Manual performance review","Social media monitoring"],correct:1},
+{cat:"transform",q:"A bank's AI fraud detection flags a transaction in real-time. Which type of analytics is this?",
+ opts:["Descriptive — summarises past transactions","Prescriptive — it detects anomalies and triggers an action (block/alert) in real-time","Diagnostic only","Sentiment analysis"],correct:1},
+{cat:"transform",q:"A CMO asks: 'Which campaigns should we invest in next quarter?' Which analytics type answers this?",
+ opts:["Descriptive analytics","Diagnostic analytics","Prescriptive analytics — it recommends optimal actions based on predictions","Explorative analytics"],correct:2},
+{cat:"transform",q:"A manufacturing plant uses IoT sensors + AI to predict machine breakdowns before they happen. This practice is called:",
+ opts:["Reactive maintenance","Predictive maintenance — AI forecasts failures from sensor data patterns","Decorative maintenance","Manual inspection"],correct:1},
+
+/* ═══ AI INTERN TASKS — 6 Qs ═══ */
+{cat:"intern",q:"Your first task as an AI intern: clean a messy dataset with missing values, duplicates, and inconsistent formats. What is this step called?",
+ opts:["Data visualisation","Data preprocessing — preparing raw data before analysis or modelling","Model deployment","Feature engineering"],correct:1},
+{cat:"intern",q:"You're asked to build a dashboard showing weekly sales by region. What should you do FIRST?",
+ opts:["Choose colours for the charts","Understand the data source, its structure, and what KPIs stakeholders need","Start building complex ML models","Write a 20-page report"],correct:1},
+{cat:"intern",q:"Your manager asks you to 'automate the Monday report.' Which approach is most professional?",
+ opts:["Tell them it's impossible","Script the data pull, transformation, and email delivery so it runs automatically each Monday","Copy-paste from last week's report","Ask a colleague to do it manually"],correct:1},
+{cat:"intern",q:"You're given sales data and asked to 'draft insights.' What does a good insight look like?",
+ opts:["'Sales happened this quarter'","'Region B grew 22% MoM driven by the new loyalty program — recommend expanding it to Region A'","'The spreadsheet has 5,000 rows'","'I prefer bar charts'"],correct:1},
+{cat:"intern",q:"A dataset has 30% missing values in the 'income' column. Which approach is generally best?",
+ opts:["Delete the entire column immediately","Investigate why values are missing, then impute with median/mean or flag as a separate category","Replace all missing values with zero","Ignore it and build the model anyway"],correct:1},
+{cat:"intern",q:"You built a churn dashboard. Stakeholders say: 'So what?' What's missing from your work?",
+ opts:["More colours and animations","Actionable recommendations — the dashboard should tell stakeholders what to do next, not just show data","A longer title","Password protection"],correct:1}
+];
+
+/* ═══════════════════════════════════════════
+   BUSINESS CASE SIMULATOR — 4 SCENARIOS
+   Each scenario: 2 steps, 3 choices per step
+   Scoring: best=5, ok=2, bad=0 per step → max 10/scenario → 40 total
+   ═══════════════════════════════════════════ */
+const SIM_BANK=[
+{client:"Sarah Chen",company:"UrbanStyle Fashion",avatar:"👩‍💼",
+ problem:"Our online returns have <em>skyrocketed 35%</em> this quarter. Customers say products don't look like the photos. Our support team is drowning in complaints and we're losing repeat buyers fast.",
+ metrics:{revenue:55,satisfaction:30,efficiency:40},
+ steps:[
+  {prompt:"How should we tackle the product-photo mismatch issue?",
+   choices:[
+    {tool:"Runway + AI Image Enhancement",text:"Use AI to generate realistic, accurate product visuals and 360° views that match actual items.",tier:"best",pts:5,
+     outcome:"Product photos now match reality. Return rate drops 22% in the first month. Customers trust the listings again.",
+     delta:{revenue:15,satisfaction:25,efficiency:5}},
+    {tool:"Zendesk + Auto-Response Bot",text:"Deploy an AI chatbot to handle return complaints faster and auto-process refunds.",tier:"ok",pts:2,
+     outcome:"Response time improves, but returns keep coming. You're treating symptoms, not the root cause.",
+     delta:{revenue:5,satisfaction:10,efficiency:15}},
+    {tool:"Power BI Dashboard",text:"Build a returns analytics dashboard to visualise which products have the highest return rates.",tier:"bad",pts:0,
+     outcome:"You can now see the problem clearly on a dashboard... but the photos still don't match. Returns continue.",
+     delta:{revenue:0,satisfaction:5,efficiency:5}}
+  ]},
+  {prompt:"Returns are improving. How do you rebuild customer trust for the long term?",
+   choices:[
+    {tool:"Claude + Personalised Outreach",text:"Use Claude to draft personalised apology emails with discount codes to affected customers, based on their order history.",tier:"best",pts:5,
+     outcome:"Customers feel heard. 40% of contacted customers make a repeat purchase. NPS score jumps 18 points.",
+     delta:{revenue:15,satisfaction:20,efficiency:5}},
+    {tool:"n8n Automation Workflow",text:"Build an automated workflow: new review posted → sentiment analysis → flag negatives → auto-assign to support.",tier:"ok",pts:2,
+     outcome:"Negative reviews get caught faster, but the outreach feels robotic. Some customers appreciate the speed, others feel ignored.",
+     delta:{revenue:5,satisfaction:10,efficiency:15}},
+    {tool:"Google Analytics Tracking",text:"Set up enhanced analytics to track customer behaviour after returns to see if they come back.",tier:"bad",pts:0,
+     outcome:"You now have great data on how many customers never return... but you're not actually doing anything to bring them back.",
+     delta:{revenue:0,satisfaction:5,efficiency:5}}
+  ]}
+]},
+{client:"James Rivera",company:"QuickBite Restaurant Chain",avatar:"👨‍💼",
+ problem:"Our Google reviews dropped from <em>4.5 to 3.2 stars</em> across 15 locations. We think it's a food quality issue but we're not sure. Revenue is down 20% and staff morale is sinking.",
+ metrics:{revenue:40,satisfaction:35,efficiency:50},
+ steps:[
+  {prompt:"How do you diagnose what's actually going wrong across 15 locations?",
+   choices:[
+    {tool:"Claude + Sentiment Analysis",text:"Feed all 2,000+ recent reviews into Claude to extract themes, sentiment patterns, and location-specific issues.",tier:"best",pts:5,
+     outcome:"Claude reveals it's not food quality — it's wait times and rude staff at 4 specific locations. Now you know exactly where to fix.",
+     delta:{revenue:10,satisfaction:20,efficiency:15}},
+    {tool:"Tableau Dashboard",text:"Create visualisations of ratings over time by location, cross-referenced with staffing data and menu changes.",tier:"ok",pts:2,
+     outcome:"The charts show which locations are worst, but you still don't know WHY. You'll need more digging.",
+     delta:{revenue:5,satisfaction:10,efficiency:10}},
+    {tool:"Zendesk Ticket System",text:"Set up a formal complaint system where customers can file detailed reports about their experience.",tier:"bad",pts:0,
+     outcome:"Very few customers bother filing formal complaints. The angry ones just leave 1-star reviews instead. Not enough data to act on.",
+     delta:{revenue:0,satisfaction:5,efficiency:5}}
+  ]},
+  {prompt:"You've identified the problem locations. How do you fix operations and recover?",
+   choices:[
+    {tool:"n8n + Power BI + Automated Alerts",text:"Build a real-time workflow: new review → sentiment score → if negative → alert location manager + log in Power BI dashboard.",tier:"best",pts:5,
+     outcome:"Managers respond within hours. Problem locations improve their ratings by 0.8 stars in 6 weeks. Revenue starts recovering.",
+     delta:{revenue:20,satisfaction:15,efficiency:15}},
+    {tool:"ChatGPT for Staff Training",text:"Use AI to generate customised training materials and scripts for staff at underperforming locations.",tier:"ok",pts:2,
+     outcome:"Staff training improves service somewhat, but without real-time monitoring, new issues go unnoticed for weeks.",
+     delta:{revenue:10,satisfaction:10,efficiency:5}},
+    {tool:"Canva + Social Media Campaign",text:"Design a marketing campaign with discount offers to lure customers back to struggling locations.",tier:"bad",pts:0,
+     outcome:"Discounts bring people back temporarily, but the same problems frustrate them again. Money spent, trust not rebuilt.",
+     delta:{revenue:5,satisfaction:-5,efficiency:0}}
+  ]}
+]},
+{client:"Priya Sharma",company:"NovaTech Startup",avatar:"👩‍💻",
+ problem:"We're a 10-person startup trying to compete with companies 50x our size. Our marketing budget is <em>$2,000/month</em> but we need to produce content for 5 platforms. Our founder is writing everything manually.",
+ metrics:{revenue:35,satisfaction:50,efficiency:25},
+ steps:[
+  {prompt:"How do you help NovaTech produce high-quality content at scale with a tiny budget?",
+   choices:[
+    {tool:"Claude + n8n Automation Pipeline",text:"Use Claude to generate platform-specific content from one brief, then n8n to auto-schedule and publish across all 5 channels.",tier:"best",pts:5,
+     outcome:"Content output jumps from 5 posts/week to 35. Engagement triples. The founder now spends time on strategy instead of writing.",
+     delta:{revenue:15,satisfaction:10,efficiency:30}},
+    {tool:"ChatGPT for Content Drafts",text:"Use ChatGPT to write draft posts for each platform, then have the founder manually review and post each one.",tier:"ok",pts:2,
+     outcome:"Content quality improves and the founder saves some time, but they're still manually posting. Only a partial win.",
+     delta:{revenue:8,satisfaction:5,efficiency:12}},
+    {tool:"Canva Templates",text:"Create a library of Canva templates so the team can quickly design social media graphics for each post.",tier:"bad",pts:0,
+     outcome:"Graphics look better, but the core problem is writing volume and distribution. The founder is still stuck writing everything.",
+     delta:{revenue:3,satisfaction:5,efficiency:5}}
+  ]},
+  {prompt:"Content is flowing. How do you make sure it's actually driving growth?",
+   choices:[
+    {tool:"Google Analytics + Power BI",text:"Track which content drives website visits, signups, and conversions. Build a Power BI dashboard showing ROI per platform.",tier:"best",pts:5,
+     outcome:"Data reveals LinkedIn drives 60% of signups. Budget shifts there. Cost per acquisition drops 45%. Investors are impressed.",
+     delta:{revenue:20,satisfaction:10,efficiency:10}},
+    {tool:"KNIME Predictive Model",text:"Build a predictive model to forecast which content topics will perform best based on historical engagement data.",tier:"ok",pts:2,
+     outcome:"The model gives decent predictions, but with only 2 months of data it's not very reliable yet. Helpful directionally.",
+     delta:{revenue:8,satisfaction:5,efficiency:10}},
+    {tool:"Grammarly + Jasper",text:"Use AI writing tools to improve content quality and SEO optimisation across all posts.",tier:"bad",pts:0,
+     outcome:"Content reads better, but without tracking, you have no idea what's working. You're optimising blind.",
+     delta:{revenue:3,satisfaction:5,efficiency:3}}
+  ]}
+]},
+{client:"David Okonkwo",company:"SwiftLend Finance",avatar:"🧑‍💼",
+ problem:"Our loan application process takes <em>14 business days</em>. Customers are leaving for fintechs that approve in hours. We process 500 applications/month but 40% are abandoned mid-way.",
+ metrics:{revenue:45,satisfaction:25,efficiency:30},
+ steps:[
+  {prompt:"How do you dramatically speed up the loan approval process?",
+   choices:[
+    {tool:"Claude + Power Automate",text:"Use Claude to analyse uploaded documents (IDs, payslips, bank statements) instantly, then Power Automate to route decisions through approval workflows.",tier:"best",pts:5,
+     outcome:"Processing time drops from 14 days to 36 hours. Abandonment rate falls from 40% to 12%. Application volume surges 60%.",
+     delta:{revenue:20,satisfaction:25,efficiency:25}},
+    {tool:"Orange ML Risk Model",text:"Train a machine learning model in Orange to auto-score loan applications by risk level, fast-tracking low-risk ones.",tier:"ok",pts:2,
+     outcome:"Low-risk loans get approved in 3 days, but complex cases still take 2 weeks. Partial improvement — customers with good credit are happy.",
+     delta:{revenue:10,satisfaction:12,efficiency:15}},
+    {tool:"Zendesk Customer Portal",text:"Build a self-service portal where applicants can track their application status and upload missing documents.",tier:"bad",pts:0,
+     outcome:"Customers appreciate transparency, but the actual processing speed hasn't changed. They can now watch their application sit idle for 14 days.",
+     delta:{revenue:3,satisfaction:8,efficiency:5}}
+  ]},
+  {prompt:"Processing is faster. How do you prevent fraud while maintaining speed?",
+   choices:[
+    {tool:"KNIME Anomaly Detection + n8n Alerts",text:"Build an anomaly detection workflow in KNIME that flags suspicious patterns, with n8n sending instant alerts to the fraud team.",tier:"best",pts:5,
+     outcome:"Fraud detection improves 80% while adding only 2 hours to processing. The bank saves $200K in the first quarter from prevented fraud.",
+     delta:{revenue:15,satisfaction:10,efficiency:15}},
+    {tool:"Power BI Fraud Dashboard",text:"Create a real-time dashboard showing fraud indicators, duplicate applications, and suspicious document patterns.",tier:"ok",pts:2,
+     outcome:"The fraud team can spot patterns visually, but they still need to manually investigate each flag. Better than nothing.",
+     delta:{revenue:8,satisfaction:5,efficiency:8}},
+    {tool:"ChatGPT Document Checker",text:"Use ChatGPT to scan application documents for inconsistencies before human review.",tier:"bad",pts:0,
+     outcome:"ChatGPT catches some obvious issues, but it's not reliable enough for financial compliance. Auditors flag concerns about the approach.",
+     delta:{revenue:2,satisfaction:3,efficiency:5}}
+  ]}
+]}
+];
+
+const COMPANIES=["McKinsey Digital","Deloitte AI","HSBC Innovation Lab","Amazon AWS","PwC Transformation","Accenture iX"];
+
+/* ═══════════════════════════════════════════
+   GAME STATE
+   ═══════════════════════════════════════════ */
+let gameState={
+  mcqScore:0, matchScore:0,
+  currentQ:0, mcqQuestions:[],
+  matchPairs:[], matchConnections:{}, matchGroups:[], currentMatchQ:0,
+  selectedTerm:null, timerInterval:null, timeLeft:30,
+  company:''
+};
+
+/* ═══════════════════════════════════════════
+   SCENARIO
+   ═══════════════════════════════════════════ */
+function startScenario(){
+  showScreen('screen-scenario');
+  gameState.company=COMPANIES[Math.random()*COMPANIES.length|0];
+  typeText(`You've walked into <span class="company">${gameState.company}</span> HQ. The recruiter leans forward and gestures to the seat across the desk. "We've been expecting you. Let's see if you have what it takes..."`,
+    document.getElementById('scenario-text'),()=>{
+      const btn=document.getElementById('btn-begin');btn.classList.remove('hidden');
+      btn.style.opacity='0';btn.offsetHeight;btn.style.transition='opacity .6s';btn.style.opacity='1';
+  });
+}
+
+function typeText(html,el,cb){
+  el.innerHTML='';
+  const tmp=document.createElement('div');tmp.innerHTML=html;
+  const plain=tmp.textContent;
+  let i=0;
+  function tick(){
+    if(i<=plain.length){
+      el.innerHTML=applyTags(html,i)+'<span class="typed-cursor"></span>';
+      i++;setTimeout(tick,25);
+    }else{el.innerHTML=html;if(cb)cb()}
+  }
+  tick();
+}
+function applyTags(html,charCount){
+  let result='',textSeen=0;
+  for(let i=0;i<html.length;i++){
+    if(textSeen>=charCount)break;
+    if(html[i]==='<'){let tag='<';i++;
+      while(i<html.length&&html[i]!=='>'){tag+=html[i];i++}
+      tag+='>';result+=tag;
+    }else{result+=html[i];textSeen++}
+  }
+  const openTags=[...result.matchAll(/<([a-z]\w*)[^>]*>/gi)].map(m=>m[1]);
+  const closedTags=[...result.matchAll(/<\/(\w+)>/g)].map(m=>m[1]);
+  const unclosed=[...openTags];
+  closedTags.forEach(t=>{const idx=unclosed.lastIndexOf(t);if(idx>=0)unclosed.splice(idx,1)});
+  unclosed.reverse().forEach(t=>result+=`</${t}>`);
+  return result;
+}
+
+/* ═══════════════════════════════════════════
+   MCQ LOGIC
+   ═══════════════════════════════════════════ */
+const RECRUITER_RIGHT=["Nice call.","That's how an AI intern thinks.","Spot on — you know your stuff.",
+  "Exactly right.","Sharp. The team would love you.","Textbook answer.","You've done your homework.",
+  "Impressive — that's real-world knowledge.","Nailed it.","Correct. You'd fit right in."];
+const RECRUITER_WRONG=["That's not how an AI intern would do it.","Not quite — think more practically.",
+  "Hmm, the business would disagree.","Close, but not close enough.","You'll want to revisit that one.",
+  "The real answer might surprise you.","Think about what actually drives value.",
+  "That would raise eyebrows in a standup.","Not the strongest choice.","The data says otherwise."];
+
+function prepareMCQ(){
+  /* Pick 1 question from each of 6 categories = 6 questions */
+  const cats=['tools','analytics','ml','transform','intern'];
+  const picked=[];
+  cats.forEach(c=>{
+    const pool=shuffle(MCQ_BANK.filter(q=>q.cat===c));
+    if(pool.length)picked.push(pool[0]);
+  });
+  /* Fill remaining slot(s) from any leftover questions not yet picked */
+  const usedQs=new Set(picked.map(p=>p.q));
+  const remaining=shuffle(MCQ_BANK.filter(q=>!usedQs.has(q.q)));
+  while(picked.length<6&&remaining.length)picked.push(remaining.shift());
+  const selected=shuffle(picked);
+
+  /* Balanced correct-answer positions: ensure no more than 2 in a row at same position */
+  const positionCounts=[0,0,0,0];
+  let lastPos=-1,streak=0;
+  gameState.mcqQuestions=selected.map(q=>{
+    let opts=[...q.opts];
+    const correctText=opts[q.correct];
+    let shuffled,newPos,best=null,bestScore=999;
+    /* Try multiple shuffles, pick the one that best balances positions */
+    for(let t=0;t<30;t++){
+      shuffled=shuffle([...opts]);
+      newPos=shuffled.indexOf(correctText);
+      let score=positionCounts[newPos];
+      if(newPos===lastPos)score+=3; /* penalise repeating same position */
+      if(streak>=1&&newPos===lastPos)score+=5; /* heavily penalise 3+ in a row */
+      if(score<bestScore){bestScore=score;best={shuffled:[...shuffled],pos:newPos}}
+    }
+    positionCounts[best.pos]++;
+    if(best.pos===lastPos){streak++}else{streak=0}
+    lastPos=best.pos;
+    return{q:q.q,opts:best.shuffled,correct:best.pos,cat:q.cat};
+  });
+}
+
+function startMCQ(){
+  gameState.mcqScore=0;gameState.currentQ=0;
+  prepareMCQ();showScreen('screen-mcq');showQuestion();
+}
+
+function showQuestion(){
+  const qi=gameState.currentQ,q=gameState.mcqQuestions[qi];
+  document.getElementById('q-counter').textContent=`Q${qi+1} / 6`;
+  document.getElementById('progress-bar').style.width=((qi)/6*100)+'%';
+  document.getElementById('q-text').textContent=q.q;
+  /* Clear previous recruiter feedback */
+  const fb=document.getElementById('recruiter-feedback');
+  if(fb)fb.style.opacity='0';
+  const letters=['A','B','C','D'];
+  const optDiv=document.getElementById('options');
+  optDiv.innerHTML='';
+  q.opts.forEach((o,i)=>{
+    const card=document.createElement('div');card.className='opt-card';
+    card.innerHTML=`<span class="letter">${letters[i]}</span><span class="opt-text">${o}</span>`;
+    card.onclick=()=>selectAnswer(i);
+    optDiv.appendChild(card);
+  });
+  startTimer();
+}
+
+function selectAnswer(idx){
+  clearInterval(gameState.timerInterval);
+  const q=gameState.mcqQuestions[gameState.currentQ];
+  const cards=document.querySelectorAll('.opt-card');
+  cards.forEach(c=>c.classList.add('disabled'));
+  const isCorrect=idx===q.correct;
+  if(isCorrect){
+    cards[idx].classList.add('correct');
+    gameState.mcqScore+=10;
+    showScorePop('+10');
+  }else{
+    if(idx>=0)cards[idx].classList.add('wrong');
+    cards[q.correct].classList.add('reveal-correct');
+  }
+  /* Recruiter feedback quip */
+  const quips=isCorrect?RECRUITER_RIGHT:RECRUITER_WRONG;
+  const quip=quips[Math.floor(Math.random()*quips.length)];
+  let fb=document.getElementById('recruiter-feedback');
+  if(!fb){fb=document.createElement('div');fb.id='recruiter-feedback';
+    fb.style.cssText='text-align:center;margin-top:10px;font-size:.85rem;font-weight:500;letter-spacing:.5px;opacity:0;transition:opacity .3s';
+    document.getElementById('options').parentNode.appendChild(fb)}
+  fb.style.color=isCorrect?'var(--green)':'var(--red)';
+  fb.textContent=`🧑‍💼 "${quip}"`;
+  fb.style.opacity='0';
+  requestAnimationFrame(()=>{fb.style.opacity='1'});
+  setTimeout(nextQuestion,1800);
+}
+
+function nextQuestion(){
+  gameState.currentQ++;
+  if(gameState.currentQ>=6){
+    document.getElementById('progress-bar').style.width='100%';
+    showTransition('ROUND 2: AI CONSULTANT','Solve real business cases as an AI consultant!',()=>startMatching());
+  }else{showQuestion()}
+}
+
+/* ─── TIMER ─── */
+const CIRC=2*Math.PI*34;
+function startTimer(){
+  gameState.timeLeft=30;
+  const ring=document.getElementById('timer-ring');
+  const text=document.getElementById('timer-text');
+  ring.style.strokeDasharray=CIRC;
+  ring.style.strokeDashoffset='0';
+  ring.classList.remove('danger');text.classList.remove('danger');
+  text.textContent='30';
+  clearInterval(gameState.timerInterval);
+  const start=Date.now();
+  gameState.timerInterval=setInterval(()=>{
+    const elapsed=(Date.now()-start)/1000;
+    const left=Math.max(0,30-elapsed);
+    gameState.timeLeft=left;
+    ring.style.strokeDashoffset=(elapsed/30*CIRC)+'';
+    text.textContent=Math.ceil(left);
+    if(left<=10){ring.classList.add('danger');text.classList.add('danger')}
+    if(left<=0){clearInterval(gameState.timerInterval);selectAnswer(-1)}
+  },100);
+}
+
+/* ─── SCORE POP ─── */
+function showScorePop(txt){
+  const el=document.getElementById('score-pop');
+  el.textContent=txt;el.classList.remove('show');el.offsetHeight;el.classList.add('show');
+}
+
+/* ─── TRANSITION ─── */
+function showTransition(text,sub,cb){
+  document.getElementById('transition-text').textContent=text;
+  document.getElementById('trans-sub').textContent=sub||'';
+  /* Spawn confetti */
+  const confettiEl=document.getElementById('trans-confetti');
+  confettiEl.innerHTML='';
+  const colors=['#ffd700','#a855f7','#ec4899','#00d4ff','#00ff88','#ff6b6b','#06b6d4'];
+  for(let i=0;i<40;i++){
+    const p=document.createElement('div');p.className='confetti-piece';
+    p.style.left=Math.random()*100+'%';
+    p.style.background=colors[Math.floor(Math.random()*colors.length)];
+    p.style.animationDelay=(Math.random()*1.5)+'s';
+    p.style.animationDuration=(2+Math.random()*1.5)+'s';
+    p.style.width=(5+Math.random()*6)+'px';
+    p.style.height=(5+Math.random()*6)+'px';
+    p.style.borderRadius=Math.random()>.5?'50%':'2px';
+    confettiEl.appendChild(p);
+  }
+  showScreen('screen-transition');
+  setTimeout(cb,3500);
+}
+
+/* ═══════════════════════════════════════════
+   BUSINESS CASE SIMULATOR ENGINE
+   ═══════════════════════════════════════════ */
+let simMetrics={revenue:50,satisfaction:50,efficiency:50};
+
+function startMatching(){
+  gameState.matchScore=0;
+  gameState.currentMatchQ=0;
+  gameState.simStep=0;
+  gameState.simScenarios=shuffle(SIM_BANK).slice(0,4);
+  showScreen('screen-matching');
+  showSimScenario();
+}
+
+function showSimScenario(){
+  const qi=gameState.currentMatchQ;
+  const sc=gameState.simScenarios[qi];
+  gameState.simStep=0;
+
+  document.getElementById('match-counter').textContent=`CASE ${qi+1} / 4`;
+  document.getElementById('match-progress-bar').style.width=(qi/4*100)+'%';
+
+  /* Client info */
+  document.getElementById('sim-avatar').textContent=sc.avatar;
+  document.getElementById('sim-client-name').textContent=sc.client;
+  document.getElementById('sim-client-co').textContent=sc.company;
+  document.getElementById('sim-problem').innerHTML=sc.problem;
+
+  /* Reset metrics for this scenario */
+  simMetrics={revenue:sc.metrics.revenue,satisfaction:sc.metrics.satisfaction,efficiency:sc.metrics.efficiency};
+  updateSimMetrics();
+
+  /* Show step 1 */
+  showSimStep();
+}
+
+function showSimStep(){
+  const sc=gameState.simScenarios[gameState.currentMatchQ];
+  const step=sc.steps[gameState.simStep];
+
+  document.getElementById('sim-step').textContent=`STEP ${gameState.simStep+1}: ${step.prompt}`;
+
+  const choicesDiv=document.getElementById('sim-choices');
+  choicesDiv.innerHTML='';
+
+  const outcomeDiv=document.getElementById('sim-outcome');
+  outcomeDiv.className='sim-outcome';outcomeDiv.textContent='';
+
+  const shuffledChoices=shuffle(step.choices.map((c,i)=>({...c,origIdx:i})));
+  shuffledChoices.forEach(c=>{
+    const card=document.createElement('div');card.className='sim-choice';
+    card.innerHTML=`<div class="sim-choice-tool">${c.tool}</div>
+      <div class="sim-choice-text">${c.text}</div>
+      <div class="sim-choice-pts"></div>`;
+    card.onclick=()=>selectSimChoice(card,c,step.choices);
+    choicesDiv.appendChild(card);
+  });
+}
+
+function selectSimChoice(card,chosen,allChoices){
+  /* Guard: ignore clicks on already-disabled choices */
+  if(card.classList.contains('disabled'))return;
+
+  /* Mark selected card */
+  card.classList.add('selected');
+
+  /* Disable all choices & reveal tiers */
+  document.querySelectorAll('.sim-choice').forEach(c=>{
+    c.classList.add('disabled');
+    const toolText=c.querySelector('.sim-choice-tool').textContent;
+    const match=allChoices.find(ch=>ch.tool===toolText)||chosen;
+    c.classList.add(match.tier);
+    const ptsEl=c.querySelector('.sim-choice-pts');
+    const labels={best:'BEST +5',ok:'OK +2',bad:'MISS +0'};
+    const ptsColors={best:'color:var(--green)',ok:'color:var(--gold)',bad:'color:var(--red)'};
+    ptsEl.style.cssText=ptsColors[match.tier]+';font-size:.8rem';
+    ptsEl.textContent=labels[match.tier];
+  });
+
+  /* Score */
+  gameState.matchScore=Math.min(40,gameState.matchScore+chosen.pts);
+  if(chosen.pts>0)showScorePop(`+${chosen.pts}`);
+
+  /* Animate metrics */
+  simMetrics.revenue=Math.min(100,Math.max(0,simMetrics.revenue+chosen.delta.revenue));
+  simMetrics.satisfaction=Math.min(100,Math.max(0,simMetrics.satisfaction+chosen.delta.satisfaction));
+  simMetrics.efficiency=Math.min(100,Math.max(0,simMetrics.efficiency+chosen.delta.efficiency));
+  updateSimMetrics();
+
+  /* Show outcome with clear verdict */
+  const outcomeDiv=document.getElementById('sim-outcome');
+  const tier=chosen.tier==='best'?'good':chosen.tier==='ok'?'mid':'poor';
+  const verdictIcon=chosen.tier==='best'?'&#10003; EXCELLENT CHOICE':chosen.tier==='ok'?'&#9679; DECENT CHOICE':'&#10007; NOT IDEAL';
+  outcomeDiv.className=`sim-outcome ${tier} visible`;
+  outcomeDiv.innerHTML=`<div class="sim-verdict">${verdictIcon}</div><div class="sim-outcome-text">${chosen.outcome}</div>`;
+
+  /* Scroll outcome into view on mobile */
+  setTimeout(()=>outcomeDiv.scrollIntoView({behavior:'smooth',block:'nearest'}),300);
+
+  /* Next step or next scenario — 5 second wait */
+  setTimeout(()=>{
+    gameState.simStep++;
+    if(gameState.simStep>=2){
+      gameState.currentMatchQ++;
+      if(gameState.currentMatchQ>=4){
+        document.getElementById('match-progress-bar').style.width='100%';
+        setTimeout(()=>showResults(),1200);
+      }else{
+        setTimeout(()=>showSimScenario(),800);
+      }
+    }else{
+      showSimStep();
+    }
+  },5000);
+}
+
+function updateSimMetrics(){
+  document.getElementById('met-revenue').style.width=simMetrics.revenue+'%';
+  document.getElementById('met-satisfaction').style.width=simMetrics.satisfaction+'%';
+  document.getElementById('met-efficiency').style.width=simMetrics.efficiency+'%';
+}
+
+/* ═══════════════════════════════════════════
+   RESULTS
+   ═══════════════════════════════════════════ */
+const GRADE_DATA={
+  gold:{grade:'OFFER SECURED',color:'#ffd700',badge:'\u{1F3C6}',cls:'grade-gold',pass:true,
+    msg:'You absolutely crushed it! The recruiter is already drafting your offer letter. Welcome aboard!'},
+  blue:{grade:'CALLBACK',color:'#00d4ff',badge:'\u{1F4DE}',cls:'grade-blue',pass:true,
+    msg:"Strong performance! You passed with flying colors. Expect a callback for the next round!"},
+  orange:{grade:'FAILED',color:'#ff8800',badge:'\u{26A0}\u{FE0F}',cls:'grade-orange',pass:false,
+    msg:"So close! You needed 65% to pass. Contact Careers Consultant @ Students Hub and try again!"},
+  red:{grade:'FAILED',color:'#ff3344',badge:'\u{274C}',cls:'grade-red',pass:false,
+    msg:"The recruiter shakes their head. You need 65% to pass. Contact Careers Consultant @ Students Hub!"}
+};
+
+function getGradeTier(total){
+  if(total>=85)return'gold';if(total>=65)return'blue';if(total>=40)return'orange';return'red';
+}
+
+function animateCounter(el,target,duration,color){
+  const start=performance.now();
+  el.style.color=color;
+  function tick(now){
+    const p=Math.min((now-start)/duration,1);
+    const eased=1-Math.pow(1-p,3);
+    el.textContent=Math.round(target*eased);
+    if(p<1)requestAnimationFrame(tick);
+    else el.textContent=target;
+  }
+  requestAnimationFrame(tick);
+}
+
+function showResults(){
+  const total=gameState.mcqScore+gameState.matchScore;
+  const tier=getGradeTier(total);
+  const data=GRADE_DATA[tier];
+  const box=document.getElementById('results-box');
+
+  /* reset classes */
+  box.className='results-box '+data.cls;
+
+  document.getElementById('res-badge').textContent=data.badge;
+  document.getElementById('res-title').textContent=gameState.company;
+  document.getElementById('res-title').style.color=data.color;
+  document.getElementById('res-grade').textContent=data.grade;
+  document.getElementById('res-grade').style.color=data.color;
+  document.getElementById('res-message').textContent=data.msg;
+
+  /* score counter animation */
+  const scoreEl=document.getElementById('res-score');
+  scoreEl.textContent='0';
+  showScreen('screen-results');
+  setTimeout(()=>animateCounter(scoreEl,total,1200,data.color),800);
+
+  /* breakdown bars */
+  document.getElementById('res-mcq').textContent=gameState.mcqScore+' / 60';
+  document.getElementById('res-match').textContent=gameState.matchScore+' / 40';
+  const barMcq=document.getElementById('bar-mcq');
+  const barMatch=document.getElementById('bar-match');
+  barMcq.className='score-bar mcq-bar';barMcq.style.width='0';
+  barMatch.className='score-bar match-bar';barMatch.style.width='0';
+  setTimeout(()=>{
+    barMcq.style.width=(gameState.mcqScore/60*100)+'%';
+    barMatch.style.width=(gameState.matchScore/40*100)+'%';
+  },50);
+
+  /* show share only for passers (65%+) */
+  const shareEl=document.getElementById('share-section');
+  if(total>=65){shareEl.classList.remove('hidden')}
+  else{shareEl.classList.add('hidden')}
+
+  /* confetti for top tiers */
+  if(tier==='gold'){launchConfetti();setTimeout(launchConfetti,1500)}
+  else if(tier==='blue')launchConfetti();
+
+}
+
+/* ─── SHARE ─── */
+function getShareText(){
+  const total=gameState.mcqScore+gameState.matchScore;
+  const tier=getGradeTier(total);
+  const grade=GRADE_DATA[tier].grade;
+  return`I scored ${total}/100 and got "${grade}" in Internship Cracker - AI in Business Edition! Can you beat my score? \u{1F3AE}\u{1F525}`;
+}
+
+function shareScore(platform){
+  const text=encodeURIComponent(getShareText());
+  const url=encodeURIComponent(window.location.href);
+  const urls={
+    linkedin:`https://www.linkedin.com/sharing/share-offsite/?url=${url}&summary=${text}`,
+    facebook:`https://www.facebook.com/sharer/sharer.php?u=${url}&quote=${text}`,
+    x:`https://twitter.com/intent/tweet?text=${text}&url=${url}`,
+    snapchat:`https://www.snapchat.com/scan?attachmentUrl=${url}`,
+    whatsapp:`https://api.whatsapp.com/send?text=${text}%0A${url}`,
+    instagram:null,
+    copy:null
+  };
+  if(platform==='copy'){
+    navigator.clipboard.writeText(decodeURIComponent(text)+'\n'+decodeURIComponent(url)).then(()=>{
+      const toast=document.getElementById('copy-toast');
+      toast.classList.remove('hidden');toast.classList.add('show');
+      setTimeout(()=>{toast.classList.remove('show');toast.classList.add('hidden')},2000);
+    });return;
+  }
+  if(platform==='instagram'){
+    navigator.clipboard.writeText(decodeURIComponent(text)+'\n'+decodeURIComponent(url)).then(()=>{
+      const toast=document.getElementById('copy-toast');
+      toast.textContent='Score copied! Paste in your Instagram story \u{1F4F8}';
+      toast.classList.remove('hidden');toast.classList.add('show');
+      setTimeout(()=>{toast.classList.remove('show');toast.classList.add('hidden');toast.textContent='Copied to clipboard!'},3000);
+    });return;
+  }
+  if(urls[platform])window.open(urls[platform],'_blank','width=600,height=500');
+}
+
+/* ─── CONFETTI ─── */
+function launchConfetti(){
+  const colors=['#a855f7','#ec4899','#06b6d4','#ffd700','#00ff88','#fff'];
+  for(let i=0;i<60;i++){
+    const el=document.createElement('div');el.className='confetti-piece';
+    el.style.left=Math.random()*100+'vw';el.style.top='-10px';
+    el.style.background=colors[Math.random()*colors.length|0];
+    el.style.width=(Math.random()*8+6)+'px';el.style.height=(Math.random()*8+6)+'px';
+    el.style.borderRadius=Math.random()>.5?'50%':'2px';
+    document.body.appendChild(el);
+    const dur=Math.random()*2+2,delay=Math.random()*1.5;
+    el.style.transition=`all ${dur}s ease ${delay}s`;
+    el.offsetHeight;
+    el.style.opacity='1';el.style.top='110vh';
+    el.style.transform=`rotate(${Math.random()*720}deg) translateX(${(Math.random()-.5)*200}px)`;
+    setTimeout(()=>el.remove(),(dur+delay)*1000+100);
+  }
+}
+
+/* ─── RESTART ─── */
+function restartGame(){
+  gameState={mcqScore:0,matchScore:0,currentQ:0,mcqQuestions:[],
+    currentMatchQ:0,simStep:0,simScenarios:[],timerInterval:null,timeLeft:30,company:''};
+  simMetrics={revenue:50,satisfaction:50,efficiency:50};
+  document.getElementById('results-box').className='results-box';
+  document.getElementById('bar-mcq').style.width='0';
+  document.getElementById('bar-match').style.width='0';
+  document.getElementById('sim-choices').innerHTML='';
+  document.getElementById('sim-outcome').style.display='none';
+  showScreen('screen-intro');
+}
+
+/* ─── RESIZE HANDLER ─── */
+
+/* ─── BOOT SEQUENCE ─── */
+(function runBoot(){
+  const splash=document.getElementById('boot-splash');
+  const bar=document.getElementById('boot-bar');
+  const log=document.getElementById('boot-log');
+  const hexEl=document.getElementById('boot-hex');
+
+  /* hex background matrix */
+  let hex='';
+  for(let i=0;i<60;i++){
+    let row='';for(let j=0;j<40;j++) row+=Math.random().toString(16).substr(2,2).toUpperCase()+' ';
+    hex+=row+'\n';
+  }
+  hexEl.textContent=hex+hex;
+  hexEl.style.top='-50%';hexEl.style.left='5%';
+
+  const logs=[
+    'LOADING NEURAL INTERFACE...',
+    'CONNECTING TO AI ENGINE...',
+    'CALIBRATING QUESTION BANK...',
+    'SCANNING CANDIDATE PROFILE...',
+    'DEPLOYING INTERVIEW PROTOCOL...',
+    'SYSTEM READY ✓'
+  ];
+
+  let step=0;
+  const totalSteps=logs.length;
+  const stepTime=400;
+
+  function nextStep(){
+    if(step>=totalSteps){
+      /* final flash + glitch */
+      splash.querySelector('.boot-center').classList.add('boot-glitch');
+      const flash=document.createElement('div');flash.className='boot-flash';splash.appendChild(flash);
+      bar.style.width='100%';
+      log.textContent='LAUNCHING...';
+      log.style.color='rgba(0,255,136,.8)';
+      setTimeout(()=>{
+        splash.classList.add('done');
+        document.getElementById('screen-intro').classList.add('active');
+        setTimeout(()=>splash.remove(),800);
+      },500);
+      return;
+    }
+    const pct=((step+1)/totalSteps*100);
+    bar.style.width=pct+'%';
+    log.textContent=logs[step];
+    /* small flash on each step */
+    if(step>0){const f=document.createElement('div');f.className='boot-flash';splash.appendChild(f);setTimeout(()=>f.remove(),400)}
+    step++;
+    setTimeout(nextStep,stepTime+Math.random()*200);
+  }
+  setTimeout(nextStep,1500);
+})();
+</script>
+</body>
+</html>
